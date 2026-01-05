@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FiTech - Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- link external stylesheet -->
+  <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">FiTech</div>
+
+    <nav>
+      <a href="index2.html">Home</a>
+      <a href="#">Get a Coach</a>
+      <a href="#">FiTech Plans</a>
+      <a href="signup.html" class="active">Signup</a>
+    </nav>
+  </header>
+
+  <!-- Signup Section -->
+  <section class="signup-wrapper">
+
+    <div class="signup-card">
+
+      <h1>Join FiTech</h1>
+
+      <!-- Message Box -->
+      <p id="msgBox" class="msg"></p>
+
+      <form action="/signup" method="post" class="signup-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="password" name="confirmPassword" placeholder="Confirm Password" required>
+
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <p class="small-text">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>📧 Email: xyz@mail.com | 📞 Contact: +91-9876543210</p>
+    <p>© 2025 FiTech. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Message Logic -->
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const msg = document.getElementById("msgBox");
+
+    if (params.get("error") === "password") {
+      msg.textContent = "❌ Password & Confirm Password do not match";
+      msg.style.color = "#ff4d4d";
+    }
+
+    if (params.get("error") === "email") {
+      msg.textContent = "❌ Email already registered";
+      msg.style.color = "#ff4d4d";
+    }
+
+    if (params.has("success")) {
+      msg.textContent = "✅ Signup successful! You can now login.";
+      msg.style.color = "#33cc66";
+    }
+  </script>
+
+</body>
+</html>
